@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var \RunAsRoot\EuWarranty\Block\Email\Notice $block */
+
+$notice = $block->getNotice();
+
+if ($notice === null) {
+    return '';
+}
+?>
+<table width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation">
+    <tr>
+        <td style="padding: 20px 0;">
+            <?php if ($notice->getEmailSectionTitle() !== ''): ?>
+                <h3 style="margin: 0 0 10px;"><?= $block->escapeHtml($notice->getEmailSectionTitle()) ?></h3>
+            <?php endif; ?>
+            <img src="<?= $block->escapeUrl($notice->getEmailAssetUrl()) ?>"
+                 alt="<?= $block->escapeHtmlAttr(__('EU legal guarantee notice')) ?>"
+                 width="600"
+                 style="display:block; width:100%; max-width:600px; height:auto; border:1px solid #000; background-color:#fff;"/>
+            <p style="margin: 10px 0 0;">
+                <a href="<?= $block->escapeUrl($notice->getFullTextUrl()) ?>">
+                    <?= $block->escapeHtml(__('Read the full legal guarantee information')) ?>
+                </a>
+            </p>
+        </td>
+    </tr>
+</table>

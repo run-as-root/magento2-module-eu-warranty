@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var \RunAsRoot\EuWarranty\Block\Notice $block */
+
+$notice = $block->getNotice();
+
+if ($notice === null) {
+    return '';
+}
+?>
+<div class="eu-warranty-notice">
+    <img src="<?= $block->escapeUrl($notice->getFrontendAssetUrl()) ?>"
+         alt="<?= $block->escapeHtmlAttr(__('EU legal guarantee notice')) ?>"
+         class="eu-warranty-notice__image"/>
+    <p class="eu-warranty-notice__link">
+        <a href="<?= $block->escapeUrl($notice->getFullTextUrl()) ?>" target="_blank" rel="noopener noreferrer" class="action primary">
+            <span><?= $block->escapeHtml(__('Read the full legal guarantee information')) ?></span>
+        </a>
+    </p>
+</div>

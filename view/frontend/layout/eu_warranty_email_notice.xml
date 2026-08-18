@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd"
+      label="EU Warranty Notice Email Section" design_abstraction="custom">
+    <body>
+        <block class="RunAsRoot\EuWarranty\Block\Email\Notice"
+               name="eu_warranty.email.notice"
+               template="RunAsRoot_EuWarranty::email/notice.phtml"/>
+    </body>
+</page>
