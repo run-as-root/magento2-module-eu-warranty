@@ -5,4 +5,12 @@
                 type="RunAsRoot\EuWarranty\Model\WarrantyNoticeResolver"/>
     <preference for="RunAsRoot\EuWarranty\Api\Data\WarrantyNoticeDataInterface"
                 type="RunAsRoot\EuWarranty\Model\WarrantyNoticeData"/>
+    <type name="Magento\Sales\Model\Order\Email\Sender\OrderSender">
+        <plugin name="run_as_root_eu_warranty_add_notice_pdf_to_order_email"
+                type="RunAsRoot\EuWarranty\Plugin\AddWarrantyNoticePdfToOrderEmail"/>
+    </type>
+    <type name="Magento\Framework\Mail\Template\TransportBuilder">
+        <plugin name="run_as_root_eu_warranty_attach_pending_pdf_to_transport"
+                type="RunAsRoot\EuWarranty\Plugin\AttachPendingPdfToTransport"/>
+    </type>
 </config>

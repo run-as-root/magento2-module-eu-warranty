@@ -10,11 +10,14 @@ class WarrantyNoticeData implements WarrantyNoticeDataInterface
 {
     public function __construct(
         private readonly string $language,
+        private readonly bool $pageEnabled,
         private readonly string $frontendAssetUrl,
-        private readonly string $emailAssetUrl,
         private readonly string $fullTextUrl,
-        private readonly string $emailSectionTitle,
-        private readonly bool $shownInEmail
+        private readonly bool $emailEnabled,
+        private readonly EmailDisplayMode $emailDisplayMode,
+        private readonly string $emailAssetUrl,
+        private readonly string $pdfFilePath,
+        private readonly string $pdfFileName,
     ) {
     }
 
@@ -23,14 +26,14 @@ class WarrantyNoticeData implements WarrantyNoticeDataInterface
         return $this->language;
     }
 
+    public function isPageEnabled(): bool
+    {
+        return $this->pageEnabled;
+    }
+
     public function getFrontendAssetUrl(): string
     {
         return $this->frontendAssetUrl;
-    }
-
-    public function getEmailAssetUrl(): string
-    {
-        return $this->emailAssetUrl;
     }
 
     public function getFullTextUrl(): string
@@ -38,13 +41,28 @@ class WarrantyNoticeData implements WarrantyNoticeDataInterface
         return $this->fullTextUrl;
     }
 
-    public function getEmailSectionTitle(): string
+    public function isEmailEnabled(): bool
     {
-        return $this->emailSectionTitle;
+        return $this->emailEnabled;
     }
 
-    public function isShownInEmail(): bool
+    public function getEmailDisplayMode(): EmailDisplayMode
     {
-        return $this->shownInEmail;
+        return $this->emailDisplayMode;
+    }
+
+    public function getEmailAssetUrl(): string
+    {
+        return $this->emailAssetUrl;
+    }
+
+    public function getPdfFilePath(): string
+    {
+        return $this->pdfFilePath;
+    }
+
+    public function getPdfFileName(): string
+    {
+        return $this->pdfFileName;
     }
 }

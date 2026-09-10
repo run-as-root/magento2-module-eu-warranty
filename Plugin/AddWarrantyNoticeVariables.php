@@ -18,9 +18,10 @@ class AddWarrantyNoticeVariables
 {
     private const VARIABLES = [
         ['value' => '{{var warranty_notice.enabled}}', 'label' => 'Enabled'],
+        ['value' => '{{var warranty_notice.html}}', 'label' => 'HTML Mode'],
+        ['value' => '{{var warranty_notice.pdf}}', 'label' => 'PDF Mode'],
         ['value' => '{{var warranty_notice.image_url}}', 'label' => 'Image URL'],
         ['value' => '{{var warranty_notice.full_text_url}}', 'label' => 'Full Text URL'],
-        ['value' => '{{var warranty_notice.section_title}}', 'label' => 'Section Title'],
     ];
 
     public function afterGetVariables(Form $subject, array $result): array

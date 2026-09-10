@@ -1,13 +1,19 @@
 <?xml version="1.0"?>
-<page layout="1column"
+<page layout="1column" label="EU Warranty Notice Page"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <body>
         <referenceContainer name="content">
+            <container name="eu_warranty.notice.before" label="EU Warranty Notice - Before"/>
             <block class="RunAsRoot\EuWarranty\Block\Notice"
                    name="eu_warranty.notice"
                    template="RunAsRoot_EuWarranty::notice/page.phtml"/>
+            <container name="eu_warranty.notice.after" label="EU Warranty Notice - After"/>
         </referenceContainer>
-        <referenceBlock name="page.main.title" remove="true"/>
+        <referenceContainer name="columns.top">
+            <block class="Magento\Theme\Block\Html\Title" name="page.main.title"
+                   template="Magento_Theme::html/title.phtml"
+                   ifconfig="run_as_root_eu_warranty/notice_page/show_heading"/>
+        </referenceContainer>
     </body>
 </page>

@@ -3,12 +3,21 @@
         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
     <default>
         <run_as_root_eu_warranty>
-            <warranty_notice>
+            <general>
+                <notice_language>en</notice_language>
+            </general>
+            <notice_page>
                 <enabled>0</enabled>
-                <language>en</language>
-                <show_in_email>1</show_in_email>
-                <email_section_title/>
-            </warranty_notice>
+                <custom_url/>
+                <meta_title/>
+                <show_heading>0</show_heading>
+                <heading/>
+            </notice_page>
+            <notice_in_email>
+                <enabled>0</enabled>
+                <display_mode>pdf</display_mode>
+                <pdf_file_name/>
+            </notice_in_email>
         </run_as_root_eu_warranty>
     </default>
 </config>

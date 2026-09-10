@@ -4,13 +4,17 @@ declare(strict_types=1);
 
 namespace RunAsRoot\EuWarranty\Test\Unit\Model;
 
+use Magento\Framework\App\Area;
 use Magento\Store\Api\Data\StoreInterface;
+use Magento\Store\Model\App\Emulation;
 use Magento\Store\Model\StoreManagerInterface;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\LoggerInterface;
 use RunAsRoot\EuWarranty\Api\Data\WarrantyNoticeDataInterfaceFactory;
 use RunAsRoot\EuWarranty\Model\Asset\NoticeAssetLocator;
 use RunAsRoot\EuWarranty\Model\Config;
+use RunAsRoot\EuWarranty\Model\EmailDisplayMode;
 use RunAsRoot\EuWarranty\Model\WarrantyNoticeData;
 use RunAsRoot\EuWarranty\Model\WarrantyNoticeResolver;
 
@@ -20,6 +24,8 @@ class WarrantyNoticeResolverTest extends TestCase
     private NoticeAssetLocator&MockObject $assetLocator;
     private StoreManagerInterface&MockObject $storeManager;
     private WarrantyNoticeDataInterfaceFactory&MockObject $dataFactory;
+    private Emulation&MockObject $appEmulation;
+    private LoggerInterface&MockObject $logger;
     private WarrantyNoticeResolver $resolver;
 
     protected function setUp(): void
@@ -31,88 +37,193 @@ class WarrantyNoticeResolverTest extends TestCase
         $this->dataFactory->method('create')->willReturnCallback(
             static fn (array $data) => new WarrantyNoticeData(
                 $data['language'],
+                $data['pageEnabled'],
                 $data['frontendAssetUrl'],
-                $data['emailAssetUrl'],
                 $data['fullTextUrl'],
-                $data['emailSectionTitle'],
-                $data['shownInEmail']
+                $data['emailEnabled'],
+                $data['emailDisplayMode'],
+                $data['emailAssetUrl'],
+                $data['pdfFilePath'],
+                $data['pdfFileName']
             )
         );
+        $this->appEmulation = $this->createMock(Emulation::class);
+        $this->logger = $this->createMock(LoggerInterface::class);
 
         $this->resolver = new WarrantyNoticeResolver(
             $this->config,
             $this->assetLocator,
             $this->storeManager,
-            $this->dataFactory
+            $this->dataFactory,
+            $this->appEmulation,
+            $this->logger
         );
     }
 
-    public function testResolveReturnsNullWhenDisabled(): void
+    public function testResolveDisablesBothWhenNothingIsEnabled(): void
     {
-        $this->config->method('isEnabled')->with(1)->willReturn(false);
-
-        self::assertNull($this->resolver->resolve(1));
-    }
-
-    public function testResolveReturnsNullWhenNoLanguageSelected(): void
-    {
-        $this->config->method('isEnabled')->willReturn(true);
-        $this->config->method('getLanguage')->willReturn('');
-
-        self::assertNull($this->resolver->resolve(1));
-    }
-
-    public function testResolveReturnsNullWhenFrontendAssetIsMissing(): void
-    {
-        $this->config->method('isEnabled')->willReturn(true);
         $this->config->method('getLanguage')->willReturn('de');
-        $this->assetLocator->method('getFrontendAssetUrl')->with('de', 1)->willReturn(null);
-
-        self::assertNull($this->resolver->resolve(1));
-    }
-
-    public function testResolveReturnsNullWhenEmailAssetIsMissingAndEmailIsEnabled(): void
-    {
-        $this->config->method('isEnabled')->willReturn(true);
-        $this->config->method('getLanguage')->willReturn('de');
-        $this->assetLocator->method('getFrontendAssetUrl')->willReturn('https://example.com/static/de.svg');
-        $this->config->method('isShownInEmail')->willReturn(true);
-        $this->assetLocator->method('getEmailAssetUrl')->with('de', 1)->willReturn(null);
-
-        self::assertNull($this->resolver->resolve(1));
-    }
-
-    public function testResolveSucceedsWithoutEmailAssetWhenEmailIsDisabled(): void
-    {
-        $this->config->method('isEnabled')->willReturn(true);
-        $this->config->method('getLanguage')->willReturn('de');
-        $this->assetLocator->method('getFrontendAssetUrl')->willReturn('https://example.com/static/de.svg');
-        $this->config->method('isShownInEmail')->willReturn(false);
-        $this->assetLocator->method('getEmailAssetUrl')->willReturn(null);
-        $this->config->method('getEmailSectionTitle')->willReturn('');
+        $this->config->method('isPageEnabled')->willReturn(false);
+        $this->config->method('isEmailEnabled')->willReturn(false);
+        $this->config->method('getEmailDisplayMode')->willReturn(EmailDisplayMode::HTML);
+        $this->logger->expects(self::never())->method('warning');
 
         $notice = $this->resolver->resolve(1);
 
-        self::assertNotNull($notice);
-        self::assertSame('de', $notice->getLanguage());
+        self::assertFalse($notice->isPageEnabled());
+        self::assertFalse($notice->isEmailEnabled());
+    }
+
+    public function testResolveDisablesPageWhenFrontendAssetIsMissing(): void
+    {
+        $this->config->method('getLanguage')->willReturn('de');
+        $this->config->method('isPageEnabled')->willReturn(true);
+        $this->assetLocator->method('getFrontendAssetUrl')->willReturn(null);
+        $this->config->method('isEmailEnabled')->willReturn(false);
+        $this->config->method('getEmailDisplayMode')->willReturn(EmailDisplayMode::HTML);
+        $this->logger->expects(self::once())->method('warning');
+
+        $notice = $this->resolver->resolve(1);
+
+        self::assertFalse($notice->isPageEnabled());
+    }
+
+    public function testResolveSucceedsWithPageOnlyWhenEmailIsDisabled(): void
+    {
+        $this->config->method('getLanguage')->willReturn('de');
+        $this->config->method('isPageEnabled')->with(1)->willReturn(true);
+        $this->assetLocator->method('getFrontendAssetUrl')->with('de', 1)
+            ->willReturn('https://example.com/static/de.svg');
+        $this->config->method('isEmailEnabled')->willReturn(false);
+        $this->config->method('getEmailDisplayMode')->willReturn(EmailDisplayMode::HTML);
+        $this->logger->expects(self::never())->method('warning');
+
+        $notice = $this->resolver->resolve(1);
+
+        self::assertTrue($notice->isPageEnabled());
         self::assertSame('https://example.com/static/de.svg', $notice->getFrontendAssetUrl());
-        self::assertSame('', $notice->getEmailAssetUrl());
         self::assertSame(
             'https://europa.eu/youreurope/citizens/consumers/shopping/guarantees/index_de.htm',
             $notice->getFullTextUrl()
         );
-        self::assertFalse($notice->isShownInEmail());
+        self::assertFalse($notice->isEmailEnabled());
+    }
+
+    public function testResolveDisablesPageButKeepsEmailWhenFrontendAssetIsMissing(): void
+    {
+        $this->config->method('getLanguage')->willReturn('de');
+        $this->config->method('isPageEnabled')->willReturn(true);
+        $this->assetLocator->method('getFrontendAssetUrl')->willReturn(null);
+        $this->config->method('isEmailEnabled')->willReturn(true);
+        $this->config->method('getEmailDisplayMode')->willReturn(EmailDisplayMode::HTML);
+        $this->assetLocator->method('getEmailAssetUrl')->willReturn('https://example.com/static/email/de.png');
+        $this->assetLocator->method('getNoticePdfPath')->willReturn('/pdf/de.pdf');
+        $this->logger->expects(self::once())->method('warning');
+
+        $notice = $this->resolver->resolve(1);
+
+        self::assertFalse($notice->isPageEnabled());
+        self::assertTrue($notice->isEmailEnabled());
+    }
+
+    public function testResolveSucceedsWithEmailOnlyInHtmlModeWhenPageIsDisabled(): void
+    {
+        $this->config->method('getLanguage')->willReturn('de');
+        $this->config->method('isPageEnabled')->willReturn(false);
+        $this->config->method('isEmailEnabled')->with(1)->willReturn(true);
+        $this->config->method('getEmailDisplayMode')->with(1)->willReturn(EmailDisplayMode::HTML);
+        $this->assetLocator->method('getEmailAssetUrl')->with('de', 1)
+            ->willReturn('https://example.com/static/email/de.png');
+        $this->assetLocator->method('getNoticePdfPath')->with('de')
+            ->willReturn('/pdf/de.pdf');
+        $this->logger->expects(self::never())->method('warning');
+
+        $notice = $this->resolver->resolve(1);
+
+        self::assertFalse($notice->isPageEnabled());
+        self::assertTrue($notice->isEmailEnabled());
+        self::assertSame(EmailDisplayMode::HTML, $notice->getEmailDisplayMode());
+        self::assertSame('https://example.com/static/email/de.png', $notice->getEmailAssetUrl());
+    }
+
+    public function testResolveDisablesEmailWhenEmailAssetIsMissing(): void
+    {
+        $this->config->method('getLanguage')->willReturn('de');
+        $this->config->method('isPageEnabled')->willReturn(false);
+        $this->config->method('isEmailEnabled')->willReturn(true);
+        $this->config->method('getEmailDisplayMode')->willReturn(EmailDisplayMode::HTML);
+        $this->assetLocator->method('getEmailAssetUrl')->willReturn(null);
+        $this->assetLocator->method('getNoticePdfPath')->willReturn('/pdf/de.pdf');
+        $this->logger->expects(self::once())->method('warning');
+
+        $notice = $this->resolver->resolve(1);
+
+        self::assertFalse($notice->isEmailEnabled());
+    }
+
+    public function testResolveSucceedsWithEmailOnlyInPdfModeWhenPageIsDisabled(): void
+    {
+        $this->config->method('getLanguage')->willReturn('de');
+        $this->config->method('isPageEnabled')->willReturn(false);
+        $this->config->method('isEmailEnabled')->with(1)->willReturn(true);
+        $this->config->method('getEmailDisplayMode')->with(1)->willReturn(EmailDisplayMode::PDF);
+        $this->assetLocator->method('getEmailAssetUrl')->with('de', 1)
+            ->willReturn('https://example.com/static/email/de.png');
+        $this->assetLocator->method('getNoticePdfPath')->with('de')
+            ->willReturn('/magento/app/code/RunAsRoot/EuWarranty/view/frontend/web/pdf/notice/de.pdf');
+        $this->config->method('getPdfFileName')->with(1)->willReturn('eu-warranty');
+        $this->logger->expects(self::never())->method('warning');
+
+        $notice = $this->resolver->resolve(1);
+
+        self::assertTrue($notice->isEmailEnabled());
+        self::assertSame(EmailDisplayMode::PDF, $notice->getEmailDisplayMode());
+        self::assertSame(
+            '/magento/app/code/RunAsRoot/EuWarranty/view/frontend/web/pdf/notice/de.pdf',
+            $notice->getPdfFilePath()
+        );
+        self::assertSame('eu-warranty', $notice->getPdfFileName());
+    }
+
+    public function testResolveDisablesEmailWhenPdfAssetIsMissing(): void
+    {
+        $this->config->method('getLanguage')->willReturn('de');
+        $this->config->method('isPageEnabled')->willReturn(false);
+        $this->config->method('isEmailEnabled')->willReturn(true);
+        $this->config->method('getEmailDisplayMode')->willReturn(EmailDisplayMode::PDF);
+        $this->assetLocator->method('getEmailAssetUrl')->willReturn('https://example.com/static/email/de.png');
+        $this->assetLocator->method('getNoticePdfPath')->willReturn(null);
+        $this->logger->expects(self::once())->method('warning');
+
+        $notice = $this->resolver->resolve(1);
+
+        self::assertFalse($notice->isEmailEnabled());
+    }
+
+    public function testResolveSucceedsWithBothPageAndEmailEnabled(): void
+    {
+        $this->config->method('getLanguage')->willReturn('de');
+        $this->config->method('isPageEnabled')->willReturn(true);
+        $this->assetLocator->method('getFrontendAssetUrl')->willReturn('https://example.com/static/de.svg');
+        $this->config->method('isEmailEnabled')->willReturn(true);
+        $this->config->method('getEmailDisplayMode')->willReturn(EmailDisplayMode::PDF);
+        $this->assetLocator->method('getEmailAssetUrl')->willReturn('https://example.com/static/email/de.png');
+        $this->assetLocator->method('getNoticePdfPath')->willReturn('/pdf/de.pdf');
+
+        $notice = $this->resolver->resolve(1);
+
+        self::assertTrue($notice->isPageEnabled());
+        self::assertTrue($notice->isEmailEnabled());
     }
 
     public function testResolveUsesCorrectStoreViewLanguage(): void
     {
-        $this->config->expects(self::once())->method('isEnabled')->with(5)->willReturn(true);
         $this->config->expects(self::once())->method('getLanguage')->with(5)->willReturn('fr');
+        $this->config->method('isPageEnabled')->with(5)->willReturn(true);
         $this->assetLocator->method('getFrontendAssetUrl')->with('fr', 5)
             ->willReturn('https://example.com/static/fr.svg');
-        $this->config->method('isShownInEmail')->with(5)->willReturn(false);
-        $this->assetLocator->method('getEmailAssetUrl')->with('fr', 5)->willReturn(null);
-        $this->config->method('getEmailSectionTitle')->willReturn('');
+        $this->config->method('isEmailEnabled')->with(5)->willReturn(false);
+        $this->config->method('getEmailDisplayMode')->willReturn(EmailDisplayMode::HTML);
 
         $notice = $this->resolver->resolve(5);
 
@@ -129,16 +240,42 @@ class WarrantyNoticeResolverTest extends TestCase
         $store->method('getId')->willReturn(2);
         $this->storeManager->method('getStore')->willReturn($store);
 
-        $this->config->expects(self::once())->method('isEnabled')->with(2)->willReturn(false);
+        $this->config->expects(self::once())->method('getLanguage')->with(2)->willReturn('en');
+        $this->config->method('isPageEnabled')->with(2)->willReturn(false);
+        $this->config->method('isEmailEnabled')->with(2)->willReturn(false);
+        $this->config->method('getEmailDisplayMode')->willReturn(EmailDisplayMode::HTML);
 
-        self::assertNull($this->resolver->resolve());
+        $notice = $this->resolver->resolve();
+
+        self::assertFalse($notice->isPageEnabled());
+        self::assertFalse($notice->isEmailEnabled());
     }
 
     public function testResolveCachesResultPerStore(): void
     {
-        $this->config->expects(self::once())->method('isEnabled')->with(1)->willReturn(false);
+        $this->config->expects(self::once())->method('getLanguage')->with(1)->willReturn('en');
+        $this->config->method('isPageEnabled')->willReturn(false);
+        $this->config->method('isEmailEnabled')->willReturn(false);
+        $this->config->method('getEmailDisplayMode')->willReturn(EmailDisplayMode::HTML);
 
-        self::assertNull($this->resolver->resolve(1));
-        self::assertNull($this->resolver->resolve(1));
+        $first = $this->resolver->resolve(1);
+        $second = $this->resolver->resolve(1);
+
+        self::assertSame($first, $second);
+    }
+
+    public function testResolveEmulatesStoreForDurationOfResolution(): void
+    {
+        $this->config->method('getLanguage')->willReturn('en');
+        $this->config->method('isPageEnabled')->willReturn(false);
+        $this->config->method('isEmailEnabled')->willReturn(false);
+        $this->config->method('getEmailDisplayMode')->willReturn(EmailDisplayMode::HTML);
+
+        $this->appEmulation->expects(self::once())->method('startEnvironmentEmulation')
+            ->with(5, Area::AREA_FRONTEND, true);
+        $this->appEmulation->expects(self::once())->method('stopEnvironmentEmulation');
+
+        $this->resolver->resolve(5);
+        $this->resolver->resolve(5);
     }
 }

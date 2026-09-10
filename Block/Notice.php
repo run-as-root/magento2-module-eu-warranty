@@ -14,12 +14,12 @@ class Notice extends Template
     public function __construct(
         Context $context,
         private readonly WarrantyNoticeResolverInterface $noticeResolver,
-        array $data = []
+        array $data = [],
     ) {
         parent::__construct($context, $data);
     }
 
-    public function getNotice(): ?WarrantyNoticeDataInterface
+    public function getNotice(): WarrantyNoticeDataInterface
     {
         return $this->noticeResolver->resolve();
     }

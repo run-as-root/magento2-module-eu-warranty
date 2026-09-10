@@ -6,7 +6,7 @@ declare(strict_types=1);
 
 $notice = $block->getNotice();
 
-if ($notice === null) {
+if (!$notice->isPageEnabled()) {
     return '';
 }
 ?>
@@ -15,8 +15,8 @@ if ($notice === null) {
          alt="<?= $block->escapeHtmlAttr(__('EU legal guarantee notice')) ?>"
          class="eu-warranty-notice__image"/>
     <p class="eu-warranty-notice__link">
-        <a href="<?= $block->escapeUrl($notice->getFullTextUrl()) ?>" target="_blank" rel="noopener noreferrer" class="action primary">
-            <span><?= $block->escapeHtml(__('Read the full legal guarantee information')) ?></span>
+        <a href="<?= $block->escapeUrl($notice->getFullTextUrl()) ?>" target="_blank" rel="noopener noreferrer" class="eu-warranty-notice__link-anchor">
+            <?= $block->escapeHtml(__('Read the full legal guarantee information')) ?>
         </a>
     </p>
 </div>

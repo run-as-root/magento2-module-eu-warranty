@@ -8,7 +8,9 @@ use Magento\Framework\App\Action\HttpGetActionInterface;
 use Magento\Framework\Controller\ResultFactory;
 use Magento\Framework\Controller\ResultInterface;
 use Magento\Framework\View\Result\PageFactory;
+use Magento\Theme\Block\Html\Title;
 use RunAsRoot\EuWarranty\Api\WarrantyNoticeResolverInterface;
+use RunAsRoot\EuWarranty\Model\Config;
 
 /**
  * Standalone Warranty Notice page at /eu-warranty. Linked to manually from the footer
@@ -19,7 +21,8 @@ class Index implements HttpGetActionInterface
     public function __construct(
         private readonly WarrantyNoticeResolverInterface $noticeResolver,
         private readonly PageFactory $resultPageFactory,
-        private readonly ResultFactory $resultFactory
+        private readonly ResultFactory $resultFactory,
+        private readonly Config $config,
     ) {
     }
 
@@ -27,7 +30,7 @@ class Index implements HttpGetActionInterface
     {
         $notice = $this->noticeResolver->resolve();
 
-        if ($notice === null) {
+        if (!$notice->isPageEnabled()) {
             $result = $this->resultFactory->create(ResultFactory::TYPE_FORWARD);
             $result->forward('noroute');
 
@@ -35,7 +38,13 @@ class Index implements HttpGetActionInterface
         }
 
         $resultPage = $this->resultPageFactory->create();
-        $resultPage->getConfig()->getTitle()->set((string) __('Legal Guarantee'));
+        $resultPage->getConfig()->getTitle()->set($this->config->getPageMetaTitle() ?: (string) __('Legal Guarantee'));
+
+        $titleBlock = $resultPage->getLayout()->getBlock('page.main.title');
+
+        if ($titleBlock instanceof Title) {
+            $titleBlock->setPageTitle($this->config->getPageHeading() ?: (string) __('Legal Guarantee'));
+        }
 
         return $resultPage;
     }

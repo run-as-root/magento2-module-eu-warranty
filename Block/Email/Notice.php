@@ -23,16 +23,14 @@ class Notice extends Template
         Context $context,
         private readonly WarrantyNoticeResolverInterface $noticeResolver,
         private readonly OrderRepositoryInterface $orderRepository,
-        array $data = []
+        array $data = [],
     ) {
         parent::__construct($context, $data);
     }
 
-    public function getNotice(): ?WarrantyNoticeDataInterface
+    public function getNotice(): WarrantyNoticeDataInterface
     {
-        $notice = $this->noticeResolver->resolve($this->getOrderStoreId());
-
-        return $notice !== null && $notice->isShownInEmail() ? $notice : null;
+        return $this->noticeResolver->resolve($this->getOrderStoreId());
     }
 
     private function getOrderStoreId(): ?int
@@ -52,6 +50,6 @@ class Notice extends Template
 
     protected function _toHtml(): string
     {
-        return $this->getNotice() !== null ? parent::_toHtml() : '';
+        return $this->getNotice()->isEmailEnabled() ? parent::_toHtml() : '';
     }
 }

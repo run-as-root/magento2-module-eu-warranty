@@ -9,6 +9,7 @@ use Magento\Framework\Event\Observer;
 use Magento\Framework\Event\ObserverInterface;
 use Magento\Sales\Api\Data\OrderInterface;
 use RunAsRoot\EuWarranty\Api\WarrantyNoticeResolverInterface;
+use RunAsRoot\EuWarranty\Model\EmailDisplayMode;
 
 /**
  * Adds a `warranty_notice` template variable to registered-customer and guest order
@@ -23,7 +24,7 @@ use RunAsRoot\EuWarranty\Api\WarrantyNoticeResolverInterface;
 class AddWarrantyNoticeToOrderEmailVars implements ObserverInterface
 {
     public function __construct(
-        private readonly WarrantyNoticeResolverInterface $resolver
+        private readonly WarrantyNoticeResolverInterface $resolver,
     ) {
     }
 
@@ -40,7 +41,7 @@ class AddWarrantyNoticeToOrderEmailVars implements ObserverInterface
 
         $notice = $this->resolver->resolve($storeId);
 
-        if ($notice === null || !$notice->isShownInEmail()) {
+        if (!$notice->isEmailEnabled()) {
             $transportObject->setData('warranty_notice', ['enabled' => false]);
 
             return;
@@ -48,9 +49,10 @@ class AddWarrantyNoticeToOrderEmailVars implements ObserverInterface
 
         $transportObject->setData('warranty_notice', [
             'enabled' => true,
+            'html' => $notice->getEmailDisplayMode() === EmailDisplayMode::HTML,
+            'pdf' => $notice->getEmailDisplayMode() === EmailDisplayMode::PDF,
             'image_url' => $notice->getEmailAssetUrl(),
             'full_text_url' => $notice->getFullTextUrl(),
-            'section_title' => $notice->getEmailSectionTitle(),
         ]);
     }
 }

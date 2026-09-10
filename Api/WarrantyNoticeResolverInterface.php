@@ -8,17 +8,13 @@ use RunAsRoot\EuWarranty\Api\Data\WarrantyNoticeDataInterface;
 
 /**
  * Single source of truth for whether and how the EU Warranty Notice should be shown.
- *
- * All frontend and email code must resolve Notice data through this interface
- * instead of reading store configuration directly.
  */
 interface WarrantyNoticeResolverInterface
 {
     /**
-     * Resolves the Warranty Notice for the given store, or the current store when omitted.
-     *
-     * Returns null when the functionality is disabled, no language is selected, the
-     * required asset is unavailable, or the full-text URL is missing or invalid.
+     * Resolves the Warranty Notice for the given store, or the current store when
+     * omitted. Always returns an instance - check isPageEnabled()/isEmailEnabled() to
+     * see whether the page and/or email side is actually usable.
      */
-    public function resolve(?int $storeId = null): ?WarrantyNoticeDataInterface;
+    public function resolve(?int $storeId = null): WarrantyNoticeDataInterface;
 }
