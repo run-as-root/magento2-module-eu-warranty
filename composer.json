@@ -3,9 +3,9 @@
     "description": "Displays the official EU Warranty Notice in a frontend modal and in order confirmation emails",
     "type": "magento2-module",
     "license": ["OSL-3.0"],
-    "version": "0.10.0",
+    "version": "0.10.1",
     "require": {
-        "php": "^8.1",
+        "php": "^8.2",
         "magento/framework": "*",
         "magento/module-store": "*",
         "magento/module-config": "*",
