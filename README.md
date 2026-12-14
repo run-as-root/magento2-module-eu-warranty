@@ -91,7 +91,17 @@ The block uses the order’s store view, adapts to the selected format and rende
 
 Keep the layout directive and override [the email template](view/frontend/templates/email/notice.phtml) in your theme at `RunAsRoot_EuWarranty/templates/email/notice.phtml`.
 
-The template editor also lists `warranty_notice.enabled`, `.html`, `.pdf`, `.image_url` and `.full_text_url` under **Insert Variable > Warranty Notice**. Magento populates these variables for order confirmation emails.
+You can also use **Insert Variable > Warranty Notice** to write the markup directly in an order email. When the notice is disabled, `enabled`, `html` and `pdf` are false and both URLs are empty.
 
 > [!WARNING]
-> In 0.10.1, disabling the notice leaves only `warranty_notice.enabled` available. Templates that read the other variables [can replace the entire confirmation with an error](https://github.com/run-as-root/magento2-module-eu-warranty/issues/5), even inside `{{depend warranty_notice.enabled}}`. Replace the manual block with the layout directive before switching off the notice.
+> On 0.10.1, use the layout directive. [Disabling the notice with manual variables can break the entire confirmation](https://github.com/run-as-root/magento2-module-eu-warranty/issues/5).
+
+```html
+{{depend warranty_notice.enabled}}
+    {{if warranty_notice.html}}
+        <img src="{{var warranty_notice.image_url}}" alt="{{trans 'EU legal guarantee notice'}}"
+             width="600" style="max-width:100%; height:auto;" />
+    {{/if}}
+    <a href="{{var warranty_notice.full_text_url}}">{{trans 'Read the full legal guarantee information'}}</a>
+{{/depend}}
+```
