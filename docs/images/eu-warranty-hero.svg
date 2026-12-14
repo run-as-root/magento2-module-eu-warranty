@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420"
+     fill="none" stroke="#100F0F" stroke-width="4" stroke-linejoin="round" role="img" aria-labelledby="title description">
+  <title id="title">EU Warranty by run_as_root</title>
+  <desc id="description">A legal guarantee notice rises gently from an open order confirmation envelope. A green shield with a check mark sits beside it.</desc>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .signal { animation: send 5s linear infinite; }
+      .letter { animation: lift 7s ease-in-out infinite; }
+      .glint { animation: glimmer 5s ease-in-out infinite; }
+    }
+    @keyframes send { from { stroke-dashoffset: -108; } to { stroke-dashoffset: -448; } }
+    @keyframes lift { 0%, 12%, 92%, 100% { transform: translateY(0); } 45%, 58% { transform: translateY(-10px); } }
+    @keyframes glimmer { 0%, 24%, 65%, 100% { opacity: 1; } 45% { opacity: .24; } }
+  </style>
+
+  <defs>
+    <path id="spark" fill="#FFFEFC" stroke="none" d="M0-23Q2-2 20 0Q2 2 0 23Q-2 2-20 0Q-2-2 0-23Z"/>
+    <path id="star" fill="#F2D746" stroke="none" d="M0-4.6L1-1.5H4.4L1.7.5L2.7 3.8L0 1.8L-2.7 3.8L-1.7.5L-4.4-1.5H-1Z"/>
+    <path id="cable" d="M517 316H578Q600 316 600 338V344Q600 366 622 366H656Q678 366 678 344V339Q678 317 700 317H783"/>
+    <path id="shield" d="M0-92C25-73 54-66 83-61V-14C83 38 53 75 0 99C-53 75-83 38-83-14V-61C-54-66-25-73 0-92Z"/>
+    <clipPath id="pocket"><path d="M0-158H406V0L203 116L0 0Z"/></clipPath>
+
+    <!-- Miniature of the notice with its blue heading and two columns. -->
+    <g id="notice">
+      <path d="M0 0H253L286 33V238H0Z" fill="#FFFEFC"/>
+      <path d="M0 0H253V33H286V67H0Z" fill="#154BA6"/>
+      <path d="M253 0V33H286Z" fill="#F2D746"/>
+      <g transform="translate(42 34)">
+        <use href="#star" x="0" y="-23.5"/>
+        <use href="#star" x="11.7" y="-20.4"/>
+        <use href="#star" x="20.4" y="-11.8"/>
+        <use href="#star" x="23.5" y="0"/>
+        <use href="#star" x="20.4" y="11.7"/>
+        <use href="#star" x="11.7" y="20.4"/>
+        <use href="#star" x="0" y="23.5"/>
+        <use href="#star" x="-11.7" y="20.4"/>
+        <use href="#star" x="-20.4" y="11.8"/>
+        <use href="#star" x="-23.5" y="0"/>
+        <use href="#star" x="-20.4" y="-11.8"/>
+        <use href="#star" x="-11.8" y="-20.4"/>
+      </g>
+      <path d="M91 23H175M91 43H225" stroke="#FFFEFC" stroke-width="10"/>
+      <path d="M19 93L24 98L35 85M19 124L24 129L35 116" stroke-width="5"/>
+      <path d="M48 93H165M48 124H137" stroke-width="6"/>
+      <path d="M186 86H267V208H186Z" stroke="none" fill="#E8E7E6"/>
+      <path d="M196 98H257M196 109H240" stroke-width="4"/>
+      <g transform="translate(199 124)" stroke-width="5">
+        <path d="M0 0H18V18H0ZM37 0H55V18H37ZM0 37H18V55H0Z"/>
+        <path d="M6 9H12M43 9H49M6 46H12M28-2V11M28 17V30H15M0 28H9M36 28H57M28 37V55H40M38 37H48V47H55V57M38 43V49"/>
+      </g>
+    </g>
+  </defs>
+
+  <path fill="#5D63FF" stroke="none" d="M0 0H1280V420H0Z"/>
+
+  <!-- run_as_root wordmark and EU Warranty in Oxanium Regular. -->
+  <g transform="translate(66 54) scale(1.16)" stroke="none">
+    <path
+        d="M17.8991 33.6984C26.6799 33.6984 33.7982 26.5801 33.7982 17.7992C33.7982 9.01842 26.6799 1.90015 17.8991 1.90015C9.11827 1.90015 2 9.01842 2 17.7992C2 26.5801 9.11827 33.6984 17.8991 33.6984Z"
+        stroke="#FFFEFC" stroke-width="2.40733" stroke-miterlimit="10"/>
+    <path d="M17.898 42.1V20.6168L10.6309 13.3611" stroke="#FFFEFC" stroke-width="2.40733" stroke-miterlimit="10"/>
+    <path d="M17.8984 21.2256L23.5791 9.52515" stroke="#FFFEFC" stroke-width="2.40733" stroke-miterlimit="10"/>
+    <path d="M17.8992 26.6433L23.571 21.8041" stroke="#FFFEFC" stroke-width="2.40733" stroke-miterlimit="10"/>
+    <path
+        d="M58.3634 18.1219V12.9049H61.4936V5.39254H47.9295V20H50.0163V12.9049H56.2766V20H61.7022V18.1219H58.3634ZM50.0163 7.27064H59.4068V11.0268H50.0163V7.27064ZM77.3588 5.39254H75.272V17.9132H66.2989V5.39254H64.2121V20H77.3588V5.39254ZM91.7478 5.39254V18.1219H90.9131L84.4649 5.39254H80.2705V20H82.3573V7.27064H83.192L89.6402 20H93.8346V5.39254H91.7478ZM114.238 20H116.534L110.127 5.39254H106.643L100.299 20H102.49L104.493 15.4091H112.214L114.238 20ZM105.307 13.531L108.02 7.27064H108.646L111.4 13.531H105.307ZM129.897 7.27064V5.39254H118.628V13.218H128.019V18.1219H118.419V20H130.105V11.3399H120.715V7.27064H129.897ZM58.3634 39.1219V33.9049H61.4936V26.3925H47.9295V41H50.0163V33.9049H56.2766V41H61.7022V39.1219H58.3634ZM50.0163 28.2706H59.4068V32.0268H50.0163V28.2706ZM71.0985 41.2087C75.4598 41.2087 78.6109 37.849 78.6109 33.6963C78.6109 29.5436 75.4598 26.1839 71.0985 26.1839C66.7371 26.1839 63.5861 29.5436 63.5861 33.6963C63.5861 37.849 66.7371 41.2087 71.0985 41.2087ZM71.0985 39.2262C67.9474 39.2262 65.7772 36.8473 65.7772 33.6963C65.7772 30.5452 67.9474 28.1663 71.0985 28.1663C74.2495 28.1663 76.4198 30.5452 76.4198 33.6963C76.4198 36.8473 74.2495 39.2262 71.0985 39.2262ZM87.7886 41.2087C92.15 41.2087 95.301 37.849 95.301 33.6963C95.301 29.5436 92.15 26.1839 87.7886 26.1839C83.4273 26.1839 80.2762 29.5436 80.2762 33.6963C80.2762 37.849 83.4273 41.2087 87.7886 41.2087ZM87.7886 39.2262C84.6376 39.2262 82.4673 36.8473 82.4673 33.6963C82.4673 30.5452 84.6376 28.1663 87.7886 28.1663C90.9397 28.1663 93.1099 30.5452 93.1099 33.6963C93.1099 36.8473 90.9397 39.2262 87.7886 39.2262ZM108.86 26.3925H95.5048V28.2706H101.139V41H103.226V28.2706H108.86V26.3925Z"
+        fill="#FFFEFC"/>
+  </g>
+  <g transform="translate(56 221) scale(.11)" stroke="none" fill="#FFFEFC">
+    <path d="M540 0L90 0L90-690L540-690L540-614L174-614L174-400L510-400L510-324L174-324L174-76L540-76L540 0Z"/>
+    <path d="M674-153L674-153L674-690L758-690L758-144Q758-76 826-76L826-76L1042-76Q1110-76 1110-144L1110-144L1110-690L1194-690L1194-153Q1194 0 1041 0L1041 0L827 0Q674 0 674-153Z"/>
+    <path d="M1707 0L1548-672L1561-690L1628-690L1772-76L1785-76L1936-614L2020-614L2170-76L2184-76L2328-690L2395-690L2408-672L2249 0L2110 0L1978-478L1846 0L1707 0Z"/>
+    <path d="M2874 0L2611 0Q2460 0 2460-151Q2460-302 2611-302L2611-302L2794-302L2794-380Q2794-450 2724-450L2724-450L2510-450L2510-490L2550-520L2724-520Q2874-520 2874-370L2874-370L2874 0ZM2540-167L2540-140Q2540-70 2610-70L2610-70L2794-70L2794-237L2610-237Q2540-237 2540-167L2540-167Z"/>
+    <path d="M3106 0L3026 0L3026-460Q3061-520 3156-520L3156-520L3256-520L3296-490L3296-450L3167-450Q3125-450 3106-427L3106-427L3106 0Z"/>
+    <path d="M3478 0L3398 0L3398-460Q3433-520 3528-520L3528-520L3628-520L3668-490L3668-450L3539-450Q3497-450 3478-427L3478-427L3478 0Z"/>
+    <path d="M4150 0L3887 0Q3736 0 3736-151Q3736-302 3887-302L3887-302L4070-302L4070-380Q4070-450 4000-450L4000-450L3786-450L3786-490L3826-520L4000-520Q4150-520 4150-370L4150-370L4150 0ZM3816-167L3816-140Q3816-70 3886-70L3886-70L4070-70L4070-237L3886-237Q3816-237 3816-167L3816-167Z"/>
+    <path d="M4386 0L4306 0L4306-520L4586-520Q4736-520 4736-370L4736-370L4736 0L4656 0L4656-380Q4656-450 4586-450L4586-450L4386-450L4386 0Z"/>
+    <path d="M4888-150L4888-150L4888-690L4968-690L4968-520L5158-520L5158-450L4968-450L4968-140Q4968-70 5038-70L5038-70L5168-70L5168-30L5128 0L5038 0Q4888 0 4888-150Z"/>
+    <path d="M5399 0L5224-506L5233-520L5302-520L5454-70L5474-70L5626-520L5695-520L5704-506L5460 200L5391 200L5382 186L5449 0L5399 0Z"/>
+  </g>
+
+  <use href="#spark" transform="translate(570 77) scale(1.05)"/>
+  <use href="#spark" transform="translate(601 99) scale(0.48)"/>
+  <use href="#spark" transform="translate(698 258) scale(0.64)"/>
+  <use href="#spark" transform="translate(1234 110) scale(0.74)"/>
+  <use href="#spark" transform="translate(1010 378) scale(0.7)"/>
+  <g class="glint">
+  <use href="#spark" transform="translate(685 82) scale(0.68)"/>
+  <use href="#spark" transform="translate(1190 61) scale(1.04)"/>
+  </g>
+
+  <!-- Signal traveling to the envelope. -->
+  <use href="#cable" stroke-width="9"/>
+  <use href="#cable" class="signal" stroke="#F2D746" stroke-width="4" stroke-dasharray="27 313" stroke-dashoffset="-108" stroke-linecap="round"/>
+  <g transform="translate(66 278)">
+    <rect x="7" y="7" width="464" height="74" rx="13" fill="#100F0F"/>
+    <rect width="464" height="74" rx="13" fill="#FFFEFC"/>
+    <path d="M388 0H451A13 13 0 0 1 464 13V61A13 13 0 0 1 451 74H388Z" fill="#5EE1B2"/>
+    <g stroke-width="4.5" stroke-linecap="round">
+      <path d="M411 52L440 23M415 23H440V48"/>
+      <rect x="21" y="23" width="40" height="29" rx="3"/><path d="M23 26L41 40L59 26" stroke-width="3.5"/>
+    </g>
+    <text x="84" y="49" font-size="35" font-family="'Liberation Mono', 'Courier New', monospace" font-weight="bold"
+          textLength="266" lengthAdjust="spacingAndGlyphs" fill="#100F0F" stroke="none">/eu-warranty</text>
+  </g>
+
+  <!-- Ground lines and the shadow. -->
+  <g stroke="#FFFEFC" stroke-width="2" opacity=".32">
+    <path d="M700 365L781 404L984 371M795 413L975 383M1062 365L1238 335M1160 301L1240 287"/>
+    <path d="M699 293L1062 230L1236 302M1190 305L1248 329"/>
+  </g>
+
+  <!-- An open airmail envelope. The sheet travels behind the front folds. -->
+  <g transform="matrix(1 -.155 0 1 761 188)">
+    <path d="M-25 168L6 192H423V176L369 147Z" fill="#100F0F"/>
+    <path d="M-23-11L0 0V181L-23 169Z" fill="#F2D746"/>
+    <path d="M-23-11L169-82Q180-89 194-82L383-11L406 0H0Z" fill="#FA8C7B"/>
+    <path d="M0 0L191-72Q202-78 215-72L406 0V181H0Z" fill="#D76355"/>
+    <path d="M-16 12L-7 17M-16 23L-7 28M-16 34L-7 39M-16 45L-7 50" stroke-width="3"/>
+    <g clip-path="url(#pocket)">
+      <g class="letter">
+        <path d="M65-94H318L351-61V130H65Z" fill="#100F0F"/>
+        <use href="#notice" x="59" y="-99"/>
+      </g>
+    </g>
+    <path d="M0 0L203 116L406 0V181H0Z" fill="#F2D746"/>
+    <path d="M0 181L180 92Q201 82 224 92L406 181Z" fill="#FA8C7B"/>
+    <path d="M18 146L122 95M15 19L77 54" stroke="#FFFEFC" stroke-width="4" stroke-linecap="round"/>
+    <path d="M83 171L152 137" stroke="#100F0F" stroke-width="3" opacity=".22"/>
+    <g transform="translate(152 139)">
+      <rect width="99" height="27" rx="3" fill="#FFFEFC" stroke-width="3"/>
+      <path d="M11 6V21M18 6V21M35 6V21M43 6V21M58 6V21M74 6V21M87 6V21" stroke-width="3"/>
+      <path d="M26 6V21M50 6V21M66 6V21M80 6V21" stroke-width="5"/>
+    </g>
+  </g>
+
+  <!-- Enamel shield and inset check. -->
+  <g transform="translate(1112 262) rotate(9)">
+    <use href="#shield" transform="translate(10 10)" fill="#100F0F"/>
+    <use href="#shield" fill="#F2D746"/>
+    <use href="#shield" transform="scale(.84)" fill="#5EE1B2"/>
+    <path d="M-59-41Q-26-49-6-61M-59-28V-16" stroke="#FFFEFC" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-39-8L-23-24L-5-6L31-44L48-28L-5 29Z" transform="translate(2 9)" fill="#100F0F"/>
+    <path d="M-39-8L-23-24L-5-6L31-44L48-28L-5 29Z" transform="translate(0 3)" fill="#FFFEFC"/>
+    <path d="M-15 54L0 63L15 54" stroke-linecap="round"/>
+  </g>
+  <path d="M1204 174L1233 151M1224 198L1253 190M1225 224L1240 226" stroke="#FFFEFC" stroke-width="5"/>
+</svg>

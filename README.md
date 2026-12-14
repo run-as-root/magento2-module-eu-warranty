@@ -1,96 +1,97 @@
-# RunAsRoot_EuWarranty
+# EU Warranty for Magento 2
 
-Displays the official EU legal guarantee notice (EU Warranty Notice) on a dedicated storefront page and in order confirmation emails.
+<p>
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" srcset="docs/images/eu-warranty-hero.svg">
+    <img src="docs/images/eu-warranty-hero.png" alt="An EU legal guarantee notice sliding out of an order confirmation envelope" width="1280">
+  </picture>
+</p>
+
+Give shoppers a [storefront page](#the-eu-warranty-page) for the EU legal guarantee notice and include it in [order confirmations](#order-confirmation-email) as an inline image or a PDF. Choose from 24 languages per store view. You can enable the page and the email independently.
+
+<p>
+  <a href="docs/images/luma-desktop.png"><img src="docs/images/luma-desktop.png" width="60%" alt="Luma desktop showing the English legal guarantee notice and link to Your Europe"></a>
+  <a href="docs/images/luma-mobile.png"><img src="docs/images/luma-mobile.png" width="36%" alt="The same notice scaled to fit the Luma mobile page"></a>
+</p>
+
+*Luma on Magento 2.4.9 · Desktop 1024 × 980 and mobile 390 × 844. Select a screenshot to enlarge it.*
+
+## Installation
+
+Run these commands from the Magento project root with PHP 8.2 or later.
+
+```bash
+composer require run-as-root/module-eu-warranty
+bin/magento module:enable RunAsRoot_EuWarranty
+bin/magento setup:upgrade
+bin/magento cache:flush
+```
+
+For a Hyvä storefront, follow the [Hyvä installation guide](https://github.com/run-as-root/magento2-module-eu-warranty-hyva#installation). The compatibility package also installs the base module.
 
 ## Configuration
 
-**Stores > Configuration > General > EU Warranty Information**
+Open **Stores > Configuration > General > EU Warranty Information** and select the store view. Both the page and email are off by default.
 
-### General
+Under **General**, set **Notice Language**. This selects the storefront SVG, email PNG, PDF and link to [Your Europe](https://europa.eu/youreurope/citizens/consumers/shopping/guarantees/index_en.htm). An empty selection uses English. The store locale controls the surrounding text, including the link label.
 
-- **Notice Language** — the notice language. Defaults to English when left empty.
+<details>
+<summary>Magento Admin · Page and PDF settings · 1440 × 1460</summary>
 
-### Notice Page
+[![EU Warranty Information with the custom path legal/warranty, H1 heading and PDF delivery enabled](docs/images/configuration.png)](docs/images/configuration.png)
 
-- **Enabled** — turns the notice on for the `/eu-warranty` page.
-- **Custom URL** — an additional URL (e.g. `legal/warranty`) the `/eu-warranty` page is also reachable at. Leave empty to only use the default `/eu-warranty` URL.
-- **Meta Title** — the browser tab title for the `/eu-warranty` page. Optional, defaults to "Legal Guarantee" when left empty.
-- **Show H1 Heading** — shows an H1 heading above the Notice on the `/eu-warranty` page.
-- **H1 Heading** — the H1 text. Optional, defaults to "Legal Guarantee" when left empty.
-
-### Order Confirmation Email
-
-- **Include Warranty Notice** — includes the notice in the order confirmation email (see below on how to insert it into the template).
-- **Notice Format** — how the notice is included in the order confirmation email:
-  - **Insert into HTML** — embeds the Notice image inline in the email body.
-  - **Attach as PDF** — attaches the Notice PDF file to the email; the email body only gets a link to the full text.
-- **PDF File Name** — the file name (without extension) of the attached PDF. Optional, defaults to "eu-warranty" when left empty.
-
-The full-text URL (`full_text_url`) is computed automatically from the selected language (`europa.eu/.../index_<lang>.htm`) and is not configurable.
+</details>
 
 ## The `/eu-warranty` page
 
-The page is created automatically by the module but isn't linked anywhere — add a link to it manually (e.g. via the CMS footer editor). Set **Notice Page > Custom URL** if you'd rather link to a different, friendlier URL; the default `/eu-warranty` URL keeps working regardless.
+Set **Notice Page > Enabled** to **Yes**, save and add a link to `/eu-warranty` in your CMS footer or navigation. The module provides the page and leaves link placement to your theme.
 
-To add content (e.g. a CMS block widget) before or after the Notice on this page, go to
-**Content > Elements > Widgets**, create a widget, and under its layout update pick
-**Specified Page > EU Warranty Notice Page**, then choose the **"EU Warranty Notice -
-Before"** or **"EU Warranty Notice - After"** container.
+| Notice Page setting | Effect |
+| --- | --- |
+| **Custom URL** | Adds a second path such as `legal/warranty`. The original `/eu-warranty` still works. |
+| **Meta Title** | Sets the browser tab title. Defaults to “Legal Guarantee”. |
+| **Show H1 Heading** | Displays the heading above the notice. Off by default. |
+| **H1 Heading** | Sets the visible heading when enabled. Defaults to “Legal Guarantee”. |
+
+In 0.10.1, [clear and save the custom URL before disabling the page](https://github.com/run-as-root/magento2-module-eu-warranty/issues/2) to avoid a routing loop on the old path.
+
+To add a CMS block above or below the notice, create a widget under **Content > Elements > Widgets**. In the layout update, choose **Specified Page > EU Warranty Notice Page**, then **EU Warranty Notice - Before** or **EU Warranty Notice - After**.
+
+## Order Confirmation Email
+
+> [!WARNING]
+> On Magento 2.4.7, choose **Insert into HTML** before saving. In 0.10.1 the default PDF format [can prevent order confirmations from being sent](https://github.com/run-as-root/magento2-module-eu-warranty/issues/1).
+
+Set **Include Warranty Notice** to **Yes** and choose a **Notice Format**. The examples below show the same order with the [layout directive](#layout-directive) placed after the order items.
+
+| Insert into HTML | Attach as PDF (default) |
+| --- | --- |
+| The email shows the notice image and a link to the full text. | The email shows the link, with the notice attached as `legal-guarantee.pdf`. |
+| [![Order totals followed by the notice and link in the email body](docs/images/order-email-inline.png)](docs/images/order-email-inline.png) | [![Order totals with the link and a separate legal-guarantee.pdf attachment](docs/images/order-email-pdf.png)](docs/images/order-email-pdf.png) |
+
+*Order confirmations captured in Mailpit on Magento 2.4.9 · HTML 930 × 1340 and PDF 930 × 842.*
+
+Magento attaches the PDF to the order confirmation and its copies even without a template edit. Enter **PDF File Name** without the extension. Leave it blank for `eu-warranty.pdf`.
 
 ## Inserting the notice into the order email
 
-There are two ways to do this. Both require **Order Confirmation Email > Include
-Warranty Notice = Yes** — otherwise the notice simply won't render.
+To display the image or link in the email body, update both **New Order** and **New Order for Guest**. If you create templates under **Marketing > Communications > Email Templates**, assign them under **Stores > Configuration > Sales > Sales Emails > Order**.
 
-### Option 1 — layout handle (recommended)
+### Layout directive
 
-Add a single line to the email template (e.g. next to `sales_email_order_items`):
+Add this line next to `sales_email_order_items` in each template.
 
 ```
 {{layout handle="eu_warranty_email_notice" order_id=$order_id area="frontend"}}
 ```
 
-The block resolves the notice itself and adapts automatically: it renders the inline
-image + link for "Insert into HTML", just the link for "Attach as PDF" (see below), and
-nothing at all when disabled — no extra guarding needed.
+The block uses the order’s store view, adapts to the selected format and renders nothing when email inclusion is off.
 
-### Option 2 — manually, via variables
+### Custom markup
 
-If you need full control over the markup, use the `warranty_notice.*` template variables. They're also available in the template editor's **Insert Variable...** popup, under their own **"Warranty Notice"** group.
+Keep the layout directive and override [the email template](view/frontend/templates/email/notice.phtml) in your theme at `RunAsRoot_EuWarranty/templates/email/notice.phtml`.
 
-```
-{{depend warranty_notice.enabled}}
-<table width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation">
-    <tr>
-        <td style="padding: 20px 0;">
-            {{if warranty_notice.html}}
-            <img src="{{var warranty_notice.image_url}}"
-                 alt="{{trans 'EU legal guarantee notice'}}"
-                 width="600"
-                 style="display:block; width:100%; max-width:600px; height:auto; margin: 0 0 10px; border:1px solid #000; background-color:#fff;"/>
-            {{/if}}
-            <p style="margin: 0;">
-                <a href="{{var warranty_notice.full_text_url}}">
-                    {{trans 'Read the full legal guarantee information'}}
-                </a>
-            </p>
-        </td>
-    </tr>
-</table>
-{{/depend}}
-```
+The template editor also lists `warranty_notice.enabled`, `.html`, `.pdf`, `.image_url` and `.full_text_url` under **Insert Variable > Warranty Notice**. Magento populates these variables for order confirmation emails.
 
-The image only renders in "Insert into HTML" mode (`warranty_notice.html`); the link itself
-always renders regardless of mode.
-
-**Important:** the inner conditional block uses `{{if warranty_notice.html}}`, not `{{depend}}` — both would otherwise share the same parent `{{depend warranty_notice.enabled}}`, and two nested `{{depend}}` blocks with the same directive name break the template parser (the outer block closes at the first `{{/depend}}}` it finds, i.e. the inner block's closing tag). Don't change `{{if}}` back to `{{depend}}` here.
-
-## PDF attachment on the order confirmation email
-
-When **Order Confirmation Email > Notice Format** is set to **Attach as PDF** (with
-**Order Confirmation Email > Include Warranty Notice** = Yes), the customer receives
-the Notice as a PDF file attached to their order confirmation email (and any copies
-sent to other recipients). Since the image itself is now in the attachment, both the
-`eu_warranty_email_notice` layout handle and the `warranty_notice.*` variables render
-only a link to the full text in this mode, instead of the inline image. It works no
-matter which mail-sending method (SMTP or otherwise) the store uses.
+> [!WARNING]
+> In 0.10.1, disabling the notice leaves only `warranty_notice.enabled` available. Templates that read the other variables [can replace the entire confirmation with an error](https://github.com/run-as-root/magento2-module-eu-warranty/issues/5), even inside `{{depend warranty_notice.enabled}}`. Replace the manual block with the layout directive before switching off the notice.
