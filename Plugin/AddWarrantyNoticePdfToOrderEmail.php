@@ -12,9 +12,7 @@ use RunAsRoot\EuWarranty\Model\Email\PendingPdfAttachment;
 
 /**
  * Marks the Warranty Notice PDF as pending for attachment for the duration of a single
- * order confirmation send only (including any "send copy to" recipients), so
- * {@see AttachPendingPdfToTransport} can pick it up once the mail transport is actually
- * built.
+ * order confirmation send, including any "send copy to" recipients.
  */
 class AddWarrantyNoticePdfToOrderEmail
 {

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace RunAsRoot\EuWarranty\Model\Email;
 
 /**
- * Request-scoped handoff for {@see \RunAsRoot\EuWarranty\Plugin\AttachPendingPdfToTransport}.
+ * Shares the notice with the Laminas and Symfony mail plugins during an order send.
  */
 class PendingPdfAttachment
 {

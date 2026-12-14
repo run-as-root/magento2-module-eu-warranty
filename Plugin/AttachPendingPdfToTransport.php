@@ -13,7 +13,7 @@ use Symfony\Component\Mime\Part\DataPart;
 use Symfony\Component\Mime\Part\Multipart\MixedPart;
 
 /**
- * Attaches the pending Warranty Notice PDF (if any) to the message right after the mail transport is built.
+ * Adds the notice to the Symfony message on Magento 2.4.8 and later.
  */
 class AttachPendingPdfToTransport
 {
@@ -33,7 +33,7 @@ class AttachPendingPdfToTransport
 
         $message = $result->getMessage();
 
-        if (!$message instanceof EmailMessage) {
+        if (!$message instanceof EmailMessage || !method_exists($message, 'getSymfonyMessage')) {
             return $result;
         }
 

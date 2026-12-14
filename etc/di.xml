@@ -13,4 +13,8 @@
         <plugin name="run_as_root_eu_warranty_attach_pending_pdf_to_transport"
                 type="RunAsRoot\EuWarranty\Plugin\AttachPendingPdfToTransport"/>
     </type>
+    <type name="Magento\Framework\Mail\MimeMessageInterface">
+        <plugin name="run_as_root_eu_warranty_attach_pending_pdf_to_laminas_message"
+                type="RunAsRoot\EuWarranty\Plugin\AttachPendingPdfToLaminasMessage"/>
+    </type>
 </config>

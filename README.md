@@ -60,7 +60,7 @@ To add a CMS block above or below the notice, create a widget under **Content > 
 ## Order Confirmation Email
 
 > [!WARNING]
-> On Magento 2.4.7, choose **Insert into HTML** before saving. In 0.10.1 the default PDF format [can prevent order confirmations from being sent](https://github.com/run-as-root/magento2-module-eu-warranty/issues/1).
+> If you run module version 0.10.1 on Magento 2.4.7, choose **Insert into HTML**. The PDF format in that release [can prevent order confirmations from being sent](https://github.com/run-as-root/magento2-module-eu-warranty/issues/1).
 
 Set **Include Warranty Notice** to **Yes** and choose a **Notice Format**. The examples below show the same order with the [layout directive](#layout-directive) placed after the order items.
 
