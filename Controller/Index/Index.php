@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace RunAsRoot\EuWarranty\Controller\Index;
 
 use Magento\Framework\App\Action\HttpGetActionInterface;
+use Magento\Framework\Controller\Result\Forward;
 use Magento\Framework\Controller\ResultFactory;
 use Magento\Framework\Controller\ResultInterface;
 use Magento\Framework\View\Result\PageFactory;
@@ -31,6 +32,7 @@ class Index implements HttpGetActionInterface
         $notice = $this->noticeResolver->resolve();
 
         if (!$notice->isPageEnabled()) {
+            /** @var Forward $result */
             $result = $this->resultFactory->create(ResultFactory::TYPE_FORWARD);
             $result->forward('noroute');
 

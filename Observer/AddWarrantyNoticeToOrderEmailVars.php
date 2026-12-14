@@ -41,18 +41,15 @@ class AddWarrantyNoticeToOrderEmailVars implements ObserverInterface
 
         $notice = $this->resolver->resolve($storeId);
 
-        if (!$notice->isEmailEnabled()) {
-            $transportObject->setData('warranty_notice', ['enabled' => false]);
-
-            return;
-        }
+        // Magento resolves nested directives even when the outer {{depend}} is false.
+        $enabled = $notice->isEmailEnabled();
 
         $transportObject->setData('warranty_notice', [
-            'enabled' => true,
-            'html' => $notice->getEmailDisplayMode() === EmailDisplayMode::HTML,
-            'pdf' => $notice->getEmailDisplayMode() === EmailDisplayMode::PDF,
-            'image_url' => $notice->getEmailAssetUrl(),
-            'full_text_url' => $notice->getFullTextUrl(),
+            'enabled' => $enabled,
+            'html' => $enabled && $notice->getEmailDisplayMode() === EmailDisplayMode::HTML,
+            'pdf' => $enabled && $notice->getEmailDisplayMode() === EmailDisplayMode::PDF,
+            'image_url' => $enabled ? $notice->getEmailAssetUrl() : '',
+            'full_text_url' => $enabled ? $notice->getFullTextUrl() : '',
         ]);
     }
 }

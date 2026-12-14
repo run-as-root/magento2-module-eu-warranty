@@ -4,10 +4,16 @@ declare(strict_types=1);
 
 namespace RunAsRoot\EuWarranty\Model\Asset;
 
+use Magento\Framework\App\Area;
 use Magento\Framework\Component\ComponentRegistrar;
 use Magento\Framework\Component\ComponentRegistrarInterface;
 use Magento\Framework\Filesystem\Driver\File;
+use Magento\Framework\UrlInterface;
 use Magento\Framework\View\Asset\Repository;
+use Magento\Framework\View\DesignInterface;
+use Magento\Store\Model\Store;
+use Magento\Store\Model\StoreManagerInterface;
+use Magento\Theme\Model\DesignFactory as DesignChangeFactory;
 
 class NoticeAssetLocator
 {
@@ -20,6 +26,9 @@ class NoticeAssetLocator
         private readonly Repository $assetRepository,
         private readonly ComponentRegistrarInterface $componentRegistrar,
         private readonly File $fileDriver,
+        private readonly StoreManagerInterface $storeManager,
+        private readonly DesignInterface $design,
+        private readonly DesignChangeFactory $designChangeFactory,
     ) {
     }
 
@@ -52,7 +61,20 @@ class NoticeAssetLocator
             return null;
         }
 
-        return $this->assetRepository->createAsset(self::MODULE_NAME . '::' . $relativePath)->getUrl();
+        /** @var Store $store */
+        $store = $this->storeManager->getStore($storeId);
+        $change = $this->designChangeFactory->create()->loadChange($storeId);
+        $theme = $change->getData('design')
+            ?: $this->design->getConfigurationDesignTheme(Area::AREA_FRONTEND, ['store' => $storeId]);
+
+        $asset = $this->assetRepository->createAsset(self::MODULE_NAME . '::' . $relativePath, [
+            'area' => Area::AREA_FRONTEND,
+            'themeId' => $theme,
+            'locale' => $store->getConfig('general/locale/code'),
+        ]);
+
+        // The asset repository caches its base URL by theme and locale, without the store ID.
+        return $store->getBaseUrl(UrlInterface::URL_TYPE_STATIC) . $asset->getPath();
     }
 
     private function assetExists(string $relativePath): bool

@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace RunAsRoot\EuWarranty\Test\Unit\Model;
 
-use Magento\Framework\App\Area;
 use Magento\Store\Api\Data\StoreInterface;
-use Magento\Store\Model\App\Emulation;
 use Magento\Store\Model\StoreManagerInterface;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
@@ -24,7 +22,6 @@ class WarrantyNoticeResolverTest extends TestCase
     private NoticeAssetLocator&MockObject $assetLocator;
     private StoreManagerInterface&MockObject $storeManager;
     private WarrantyNoticeDataInterfaceFactory&MockObject $dataFactory;
-    private Emulation&MockObject $appEmulation;
     private LoggerInterface&MockObject $logger;
     private WarrantyNoticeResolver $resolver;
 
@@ -47,7 +44,6 @@ class WarrantyNoticeResolverTest extends TestCase
                 $data['pdfFileName']
             )
         );
-        $this->appEmulation = $this->createMock(Emulation::class);
         $this->logger = $this->createMock(LoggerInterface::class);
 
         $this->resolver = new WarrantyNoticeResolver(
@@ -55,7 +51,6 @@ class WarrantyNoticeResolverTest extends TestCase
             $this->assetLocator,
             $this->storeManager,
             $this->dataFactory,
-            $this->appEmulation,
             $this->logger
         );
     }
@@ -264,18 +259,24 @@ class WarrantyNoticeResolverTest extends TestCase
         self::assertSame($first, $second);
     }
 
-    public function testResolveEmulatesStoreForDurationOfResolution(): void
+    public function testExplicitStoreLookupLeavesTheCallersStoreIntact(): void
     {
-        $this->config->method('getLanguage')->willReturn('en');
-        $this->config->method('isPageEnabled')->willReturn(false);
-        $this->config->method('isEmailEnabled')->willReturn(false);
-        $this->config->method('getEmailDisplayMode')->willReturn(EmailDisplayMode::HTML);
+        $current = $this->createStub(StoreInterface::class);
+        $current->method('getId')->willReturn(2);
+        $this->storeManager->method('getStore')->willReturn($current);
+        $this->storeManager->expects(self::never())->method('setCurrentStore');
+        $this->config->method('getLanguage')->willReturnMap([[1, 'en'], [2, 'de']]);
+        $this->config->method('isPageEnabled')->willReturn(true);
+        $this->assetLocator->expects(self::exactly(2))->method('getFrontendAssetUrl')->willReturnMap([
+            ['en', 1, 'https://one.example/en.svg'],
+            ['de', 2, 'https://two.example/de.svg'],
+        ]);
 
-        $this->appEmulation->expects(self::once())->method('startEnvironmentEmulation')
-            ->with(5, Area::AREA_FRONTEND, true);
-        $this->appEmulation->expects(self::once())->method('stopEnvironmentEmulation');
+        $other = $this->resolver->resolve(1);
+        $caller = $this->resolver->resolve();
 
-        $this->resolver->resolve(5);
-        $this->resolver->resolve(5);
+        self::assertSame('https://one.example/en.svg', $other->getFrontendAssetUrl());
+        self::assertSame('https://two.example/de.svg', $caller->getFrontendAssetUrl());
+        self::assertSame($caller, $this->resolver->resolve(2));
     }
 }

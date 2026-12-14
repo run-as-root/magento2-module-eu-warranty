@@ -7,6 +7,7 @@ namespace RunAsRoot\EuWarranty\Controller;
 use Magento\Framework\App\Action\Forward;
 use Magento\Framework\App\ActionFactory;
 use Magento\Framework\App\ActionInterface;
+use Magento\Framework\App\Request\Http;
 use Magento\Framework\App\RequestInterface;
 use Magento\Framework\App\RouterInterface;
 use RunAsRoot\EuWarranty\Model\Config;
@@ -27,9 +28,17 @@ class Router implements RouterInterface
 
     public function match(RequestInterface $request): ?ActionInterface
     {
+        // A forward to noroute keeps the original path, including any custom alias.
+        if (!$request instanceof Http || $request->getModuleName() === self::FRONT_NAME) {
+            return null;
+        }
+
         $customUrl = $this->config->getPageCustomUrl();
 
-        if ($customUrl === '' || trim($request->getPathInfo(), '/') !== $customUrl) {
+        if ($customUrl === ''
+            || trim($request->getPathInfo(), '/') !== $customUrl
+            || !$this->config->isPageEnabled()
+        ) {
             return null;
         }
 
