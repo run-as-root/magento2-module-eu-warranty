@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace RunAsRoot\EuWarranty\Model;
 
-use Magento\Framework\App\Area;
-use Magento\Store\Model\App\Emulation;
 use Magento\Store\Model\StoreManagerInterface;
 use Psr\Log\LoggerInterface;
 use RunAsRoot\EuWarranty\Api\Data\WarrantyNoticeDataInterface;
@@ -26,7 +24,6 @@ class WarrantyNoticeResolver implements WarrantyNoticeResolverInterface
         private readonly NoticeAssetLocator $assetLocator,
         private readonly StoreManagerInterface $storeManager,
         private readonly WarrantyNoticeDataInterfaceFactory $dataFactory,
-        private readonly Emulation $appEmulation,
         private readonly LoggerInterface $logger,
     ) {
     }
@@ -35,17 +32,7 @@ class WarrantyNoticeResolver implements WarrantyNoticeResolverInterface
     {
         $storeId ??= (int) $this->storeManager->getStore()->getId();
 
-        if (!array_key_exists($storeId, $this->cache)) {
-            $this->appEmulation->startEnvironmentEmulation($storeId, Area::AREA_FRONTEND, true);
-
-            try {
-                $this->cache[$storeId] = $this->doResolve($storeId);
-            } finally {
-                $this->appEmulation->stopEnvironmentEmulation();
-            }
-        }
-
-        return $this->cache[$storeId];
+        return $this->cache[$storeId] ??= $this->doResolve($storeId);
     }
 
     private function doResolve(int $storeId): WarrantyNoticeDataInterface
