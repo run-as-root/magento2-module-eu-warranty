@@ -53,7 +53,7 @@ Set **Notice Page > Enabled** to **Yes**, save and add a link to `/eu-warranty` 
 | **Show H1 Heading** | Displays the heading above the notice. Off by default. |
 | **H1 Heading** | Sets the visible heading when enabled. Defaults to “Legal Guarantee”. |
 
-In 0.10.1, [clear and save the custom URL before disabling the page](https://github.com/run-as-root/magento2-module-eu-warranty/issues/2) to avoid a routing loop on the old path.
+Disabling the page turns off both paths. If you still use 0.10.1, [clear and save the custom URL first](https://github.com/run-as-root/magento2-module-eu-warranty/issues/2) to avoid a routing loop on the old path.
 
 To add a CMS block above or below the notice, create a widget under **Content > Elements > Widgets**. In the layout update, choose **Specified Page > EU Warranty Notice Page**, then **EU Warranty Notice - Before** or **EU Warranty Notice - After**.
 
